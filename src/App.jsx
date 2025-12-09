@@ -7,7 +7,11 @@ function App() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('/project.json')
+    const dataUrl = import.meta.env.PROD
+      ? 'https://media.githubusercontent.com/media/yunchi-098/presentation0/main/public/project.json'
+      : '/project.json'
+
+    fetch(dataUrl)
       .then(res => {
         if (!res.ok) throw new Error('Failed to load project data')
         return res.json()
